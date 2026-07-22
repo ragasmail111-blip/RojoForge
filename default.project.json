@@ -1,0 +1,31 @@
+{
+	"name": "RojoForge",
+	"tree": {
+		"$className": "DataModel",
+		"ReplicatedStorage": {
+			"$className": "ReplicatedStorage",
+			"RojoForge": {
+				"$path": "src/shared"
+			},
+			"RojoForgeUI": {
+				"$path": "src/ui"
+			}
+		},
+		"ServerScriptService": {
+			"$className": "ServerScriptService",
+			"RojoForgeServer": {
+				"$path": "src/server"
+			}
+		},
+		"StarterPlayer": {
+			"$className": "StarterPlayer",
+			"StarterPlayerScripts": {
+				"$className": "StarterPlayerScripts",
+				"RojoForgeClient": {
+					"$path": "src/client"
+				}
+			}
+		}
+	}
+}
+

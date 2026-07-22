@@ -1,0 +1,6 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Questions and ideas
+    url: https://github.com/
+    about: Open a discussion once GitHub Discussions are enabled for the project.
+

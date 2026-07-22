@@ -1,0 +1,38 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Install Aftman
+        uses: ok-nick/setup-aftman@v0.4.2
+
+      - name: Install tools
+        run: aftman install
+
+      - name: Install Wally packages
+        run: wally install
+
+      - name: Generate sourcemap
+        run: |
+          mkdir -p build
+          rojo sourcemap default.project.json --output build/sourcemap.json
+
+      - name: Build place
+        run: rojo build default.project.json --output build/RojoForge.rbxlx
+
+      - name: Upload build artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: RojoForge
+          path: build/RojoForge.rbxlx
+
