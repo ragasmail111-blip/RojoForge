@@ -66,3 +66,8 @@ rojo build default.project.json --output build/RojoForge.rbxlx
 
 MIT License. See [LICENSE](LICENSE).
 
+
+
+## Status
+
+RojoForge is in active early development.
