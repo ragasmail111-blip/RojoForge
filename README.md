@@ -1,19 +1,22 @@
 # RojoForge
 
-RojoForge is a modern, open-source starter kit for Roblox developers using Rojo. It provides a production-ready project structure, reusable systems, and development tooling so developers can spend less time configuring projects and more time building games.
+RojoForge is my Rojo setup for Roblox projects. It gives me a clean place for client, server, shared code, remotes, cleanup, logging, config, and docs.
+
+It is public because other people might want to copy pieces of it or use it as a base for their own games.
 
 ## Features
 
-- Rojo project structure for client, server, shared, and UI code.
-- Networking abstraction over RemoteEvent and RemoteFunction.
-- Signal/event class for local events.
+- Client, server, shared, and UI folders already split for Rojo.
+- RemoteEvent and RemoteFunction helpers.
+- Signal class for local events.
 - Janitor-style cleanup utility.
-- Promise helpers for async workflows.
-- DataStore wrapper with retry behavior.
-- Structured logging and configuration modules.
-- Runtime guard helpers and Luau editor tooling.
-- Example game wired against the starter modules.
-- GitHub Actions for linting and Rojo build validation.
+- Small Promise helper for async code.
+- DataStore wrapper with retries.
+- Logger and config modules.
+- Runtime guard helpers.
+- Luau tooling config for editors and linting.
+- Basic example game.
+- GitHub Actions for linting and Rojo builds.
 
 ## Quick Start
 
@@ -41,18 +44,18 @@ rojo serve default.project.json
 ## Project Layout
 
 ```text
-src/client      Client entry point.
-src/server      Server entry point.
-src/shared      Reusable modules replicated to client and server.
-src/ui          UI-facing helpers and future components.
-tests           TestEZ-style specs and testing notes.
-examples        Complete examples built on RojoForge.
-docs            Architecture, module, and roadmap documentation.
+src/client      Client scripts.
+src/server      Server scripts.
+src/shared      Code shared by client and server.
+src/ui          UI helpers and UI code.
+tests           TestEZ specs and test notes.
+examples        Example places using RojoForge.
+docs            Notes for modules, architecture, and roadmap.
 ```
 
 ## Current Release Scope
 
-The first release focuses on the foundation: project structure, reusable utilities, documentation, and CI. RojoForge is new, so the README and application responses describe intended impact without overstating adoption.
+This is v0.1, so it is mostly the base project layout and a few useful modules. APIs may change while I keep adding examples, tests, and docs.
 
 ## Commands
 
@@ -65,9 +68,3 @@ rojo build default.project.json --output build/RojoForge.rbxlx
 ## License
 
 MIT License. See [LICENSE](LICENSE).
-
-
-
-## Status
-
-RojoForge is in active early development.
