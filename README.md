@@ -1,8 +1,12 @@
 # RojoForge
 
-RojoForge is my Rojo setup for Roblox projects. It gives me a clean place for client, server, shared code, remotes, cleanup, logging, config, and docs.
+![License](https://img.shields.io/github/license/ragasmail111-blip/RojoForge)
+![Rojo](https://img.shields.io/badge/Rojo-7.7.0-red)
+![Luau](https://img.shields.io/badge/Luau-typed%20later-blue)
 
-It is public because other people might want to copy pieces of it or use it as a base for their own games.
+RojoForge is a Roblox + Rojo project I am building to keep my game code organized. It has the basic stuff I usually want in a project: remotes, signals, cleanup, logging, config, DataStore helpers, tests, and examples.
+
+It is not trying to be a huge framework yet. I am keeping it small first, then adding more pieces as I actually need them.
 
 ## Features
 
@@ -20,7 +24,7 @@ It is public because other people might want to copy pieces of it or use it as a
 
 ## Quick Start
 
-1. Install [Aftman](https://github.com/LPGhatguy/aftman).
+1. Install [Aftman](https://github.com/LPGhatguy/aftman) or use the included Rokit config.
 2. Install the project tools:
 
 ```sh
@@ -53,17 +57,84 @@ examples        Example places using RojoForge.
 docs            Notes for modules, architecture, and roadmap.
 ```
 
-## Current Release Scope
+## Modules
 
-This is v0.1, so it is mostly the base project layout and a few useful modules. APIs may change while I keep adding examples, tests, and docs.
+| Module | Path | Use |
+| --- | --- | --- |
+| Network | `src/shared/Networking/Network.lua` | RemoteEvents and RemoteFunctions. |
+| Signal | `src/shared/Signals/Signal.lua` | Local events without BindableEvents. |
+| Janitor | `src/shared/Cleanup/Janitor.lua` | Cleans connections, instances, and callbacks. |
+| Promise | `src/shared/Utils/Promise.lua` | Small async helper. |
+| DataStore | `src/shared/Data/DataStore.lua` | Server-side DataStore calls with retries. |
+| Logger | `src/shared/Utils/Logger.lua` | Simple prefixed logs. |
+| Configuration | `src/shared/Configuration.lua` | Shared settings for the project. |
+| Guards | `src/shared/Types/Guards.lua` | Runtime checks for common values. |
 
-## Commands
+## Small Examples
+
+### Signal
+
+```lua
+local RojoForge = require(game.ReplicatedStorage.RojoForge)
+local signal = RojoForge.Signal.new()
+
+signal:connect(function(player, amount)
+	print(player.Name, amount)
+end)
+
+signal:fire(player, 50)
+signal:destroy()
+```
+
+### Cleanup
+
+```lua
+local RojoForge = require(game.ReplicatedStorage.RojoForge)
+local janitor = RojoForge.Janitor.new()
+
+janitor:add(part, "Destroy")
+janitor:add(connection, "Disconnect")
+janitor:add(function()
+	print("cleaned")
+end)
+
+janitor:cleanup()
+```
+
+### Networking
+
+```lua
+local RojoForge = require(game.ReplicatedStorage.RojoForge)
+local network = RojoForge.Network.new()
+
+network:onServerEvent("BuyItem", function(player, itemId)
+	print(player.Name, itemId)
+end)
+```
+
+## Tests
+
+There are a couple of TestEZ-style specs in `tests/` right now. I want to add more coverage for Promise, DataStore, and Networking as those APIs settle.
+
+Current checks:
 
 ```sh
 stylua --check src tests examples
 selene src tests examples
 rojo build default.project.json --output build/RojoForge.rbxlx
 ```
+
+## Current Release Scope
+
+This is v0.1, so it is mostly the base project layout and a few useful modules. APIs may change while I keep adding examples, tests, docs, and better type coverage.
+
+## Roadmap
+
+- Add more module docs.
+- Add more examples for networking and saving data.
+- Add TestEZ coverage for the rest of the shared modules.
+- Add typed Luau exports where it helps.
+- Add basic server security helpers for remotes.
 
 ## License
 
